@@ -31,4 +31,13 @@
 /** The Moon's answer, one line (92 characters). */
 const line: string = "You promised you'd change if I showed you a sign. I showed up every single night. Your move.";
 
+// Round-2 revision (27 Nov 2026): the brief demands one line of 1-240
+// characters, so check that before printing instead of trusting the
+// literal — a guard the first version lacked.
+if (line.length < 1 || line.length > 240 || line.includes("\n")) {
+  throw new Error(
+    `line is ${line.length} characters, outside the 1-240 range or not a single line`,
+  );
+}
+
 console.log(line);
